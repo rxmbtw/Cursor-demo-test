@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ANIMAGEN — Retro Animation Hub</title>
+    <meta name="description" content="ANIMAGEN — Retro 2000s animation hub. Neon, starfields, CRT vibes. No scroll. Pure epic." />
+    <style>
+        html, body {
+            height: 100%;
+            overflow: hidden;
+        }
+        body {
+            margin: 0;
+            background: radial-gradient(1200px 800px at 50% 40%, #1a1a2e 0%, #0b0b14 60%, #000 100%);
+            color: #e6e6ff;
+            font-family: "Verdana", "Trebuchet MS", Tahoma, sans-serif;
+            text-shadow: 0 0 2px rgba(255,255,255,0.2);
+        }
+
+        /* Fullscreen starfield */
+        #bg {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            display: block;
+            z-index: 0;
+            background: #000;
+        }
+
+        /* CRT scanlines & vignette */
+        .crt {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 3;
+            background: repeating-linear-gradient(
+                to bottom,
+                rgba(255,255,255,0.04) 0px,
+                rgba(255,255,255,0.04) 1px,
+                rgba(0,0,0,0.0) 2px,
+                rgba(0,0,0,0.0) 3px
+            );
+            box-shadow: inset 0 0 160px rgba(0,0,0,0.6);
+            mix-blend-mode: screen;
+            animation: crtFlicker 2.2s infinite steps(60);
+        }
+        @keyframes crtFlicker { 50% { opacity: 0.95; } }
+
+        /* Content layer */
+        .wrap {
+            position: relative;
+            z-index: 2;
+            height: 100vh;
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 18px;
+            background: linear-gradient(#18182a, #0f0f1d);
+            border-bottom: 2px ridge #4e4e7a;
+        }
+
+        .logo {
+            font-family: "Impact", "Arial Black", Gadget, sans-serif;
+            font-size: 34px;
+            letter-spacing: 2px;
+            color: #f0f4ff;
+            text-transform: uppercase;
+            text-shadow:
+                0 0 6px #6cf,
+                0 0 14px #39f,
+                2px 2px 0 #000;
+            background: linear-gradient(180deg, #e7f1ff 0%, #b7d7ff 45%, #86a9e8 46%, #b9d4ff 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav {
+            display: flex;
+            gap: 12px;
+        }
+        .nav a {
+            color: #a7c7ff;
+            text-decoration: none;
+            padding: 6px 10px;
+            border: 2px outset #445;
+            background: linear-gradient(#1b1b2f, #0d0d18);
+            box-shadow: inset 0 0 6px rgba(255,255,255,0.08);
+            font-size: 12px;
+        }
+        .nav a:hover {
+            color: #fff;
+            border: 2px inset #667;
+        }
+
+        .hero {
+            display: grid;
+            place-items: center;
+            text-align: center;
+            padding: 8vh 20px 4vh;
+        }
+
+        .title {
+            font-family: "Impact", "Arial Black", Gadget, sans-serif;
+            font-size: 80px;
+            line-height: 0.9;
+            letter-spacing: 3px;
+            margin: 0 0 14px 0;
+            text-transform: uppercase;
+            text-shadow: 0 0 18px rgba(0,200,255,0.55), 2px 2px 0 #000;
+        }
+
+        .tagline {
+            font-family: "Trebuchet MS", Verdana, Tahoma, sans-serif;
+            font-size: 16px;
+            color: #bcd0ff;
+            margin-bottom: 18px;
+        }
+
+        .cta {
+            display: inline-flex;
+            gap: 10px;
+        }
+        .btn {
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 16px;
+            border: 3px ridge #6aa3ff;
+            background: linear-gradient(#2a3e7e, #0e1b3b);
+            box-shadow: 0 6px 0 #0d1326, 0 0 16px rgba(106,163,255,0.4);
+        }
+        .btn:hover { filter: brightness(1.1) saturate(1.2); }
+
+        /* Retro marquee */
+        .ticker {
+            height: 30px;
+            background: linear-gradient(#0f0f1f, #070713);
+            border-top: 2px ridge #394063;
+            border-bottom: 2px ridge #394063;
+            color: #9fb8ff;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+        .ticker span {
+            display: inline-block;
+            padding-left: 100%;
+            animation: scroll 18s linear infinite;
+        }
+        @keyframes scroll { to { transform: translateX(-100%); } }
+
+        /* Cursor trail canvas sits above bg but below UI */
+        #fx {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Footer */
+        .foot {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 36px;
+            font-size: 12px;
+            color: #90a8ee;
+            background: linear-gradient(#0f0f1f, #080812);
+            border-top: 2px ridge #384060;
+        }
+    </style>
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <canvas id="bg"></canvas>
+    <canvas id="fx"></canvas>
+    <div class="wrap">
+        <div class="topbar">
+            <div class="logo">ANIMAGEN</div>
+            <div class="nav">
+                <a href="#">Home</a>
+                <a href="#">Downloads</a>
+                <a href="#">Gallery</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+
+        <main class="hero">
+            <h1 class="title">ANIMAGEN</h1>
+            <p class="tagline">Retro motion. Neon pixels. Infinite inspiration. Since 2001.</p>
+            <div class="cta">
+                <a class="btn" href="#">Enter the Portal</a>
+                <a class="btn" href="#">Watch Demos</a>
+            </div>
+        </main>
+
+        <div class="ticker"><span>WELCOME TO ANIMAGEN — THE RETRO ANIMATION HUB — DOWNLOADS • TUTORIALS • DEMOS • PARTICLE SYSTEMS • 3D STARFIELDS • SCANLINES • VHS WARP • CRT GLOW • WELCOME TO ANIMAGEN — </span></div>
+
+        <footer class="foot">© 2001–2025 Animagen. Made with pixels and passion.</footer>
+    </div>
+    <div class="crt"></div>
+</body>
+</html>
+
+
